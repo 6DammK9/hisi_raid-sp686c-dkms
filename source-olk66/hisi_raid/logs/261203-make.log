@@ -1,0 +1,25 @@
+DKMS make.log for hiraid-2.1.0.1 for kernel 6.8.0-151-generic (aarch64)
+Thu Dec  3 05:15:12 PM HKT 2026
+make: Entering directory '/usr/src/linux-headers-6.8.0-151-generic'
+  CC [M]  /usr/src/hiraid-2.1.0.1/hiraid_main.o
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:659:6: warning: no previous prototype for ‘hiraid_io_recognition_init’ [-Wmissing-prototypes]
+  659 | void hiraid_io_recognition_init(struct hiraid_dev *hdev)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:681:23: warning: no previous prototype for ‘hiraid_io_pick_stream’ [-Wmissing-prototypes]
+  681 | struct hiraid_stream *hiraid_io_pick_stream(struct hiraid_dev *hdev,
+      |                       ^~~~~~~~~~~~~~~~~~~~~
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:4074:6: warning: no previous prototype for ‘scsi_ncq_prio_support’ [-Wmissing-prototypes]
+ 4074 | bool scsi_ncq_prio_support(struct scsi_device *sdev, struct hiraid_dev *hdev)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+/usr/src/hiraid-2.1.0.1/hiraid_main.c: In function ‘hiraid_probe’:
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:4349:27: error: too few arguments to function ‘bsg_setup_queue’
+ 4349 |         hdev->bsg_queue = bsg_setup_queue(&shost->shost_gendev, bsg_name, hiraid_bsg_dispatch,
+      |                           ^~~~~~~~~~~~~~~
+In file included from /usr/src/hiraid-2.1.0.1/hiraid_main.c:26:
+./include/linux/bsg-lib.h:67:23: note: declared here
+   67 | struct request_queue *bsg_setup_queue(struct device *dev, const char *name,
+      |                       ^~~~~~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:243: /usr/src/hiraid-2.1.0.1/hiraid_main.o] Error 1
+make[1]: *** [/usr/src/linux-headers-6.8.0-151-generic/Makefile:1961: /usr/src/hiraid-2.1.0.1] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+make: Leaving directory '/usr/src/linux-headers-6.8.0-151-generic'

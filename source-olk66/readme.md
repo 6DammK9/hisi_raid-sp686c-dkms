@@ -10,6 +10,8 @@
   - 4.x: [openEuler-1.0-LTS](https://gitee.com/openeuler/kernel/tree/openEuler-1.0-LTS/drivers/scsi/hisi_raid)
   - 5.x: [OLK-5.10](https://gitee.com/openeuler/kernel/tree/OLK-5.10/drivers/scsi/hisi_raid)
 
+- See [changelog.md](./changelog.md) for my custom fix.
+
 ## Install via DKMS ##
 
 - **Suggested approach. DKMS is the primary method to make driver persist across OS / kernel update.**

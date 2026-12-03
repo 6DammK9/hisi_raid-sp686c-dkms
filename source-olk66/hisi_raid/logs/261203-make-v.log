@@ -1,0 +1,27 @@
+make: Entering directory '/usr/src/linux-headers-6.8.0-151-generic'
+make --no-print-directory -C /usr/src/linux-headers-6.8.0-151-generic \
+-f /usr/src/linux-headers-6.8.0-151-generic/Makefile modules
+make -f ./scripts/Makefile.build obj=/usr/src/hiraid-2.1.0.1 need-builtin=1 need-modorder=1 
+# CC [M]  /usr/src/hiraid-2.1.0.1/hiraid_main.o
+  aarch64-linux-gnu-gcc-13 -Wp,-MMD,/usr/src/hiraid-2.1.0.1/.hiraid_main.o.d -nostdinc -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/compiler-version.h -include ./include/linux/kconfig.h -I./ubuntu/include -include ./include/linux/compiler_types.h -D__KERNEL__ -mlittle-endian -DCC_USING_PATCHABLE_FUNCTION_ENTRY -DKASAN_SHADOW_SCALE_SHIFT= -fmacro-prefix-map=./= -std=gnu11 -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -mgeneral-regs-only -DCONFIG_CC_HAS_K_CONSTRAINT=1 -Wno-psabi -mabi=lp64 -fno-asynchronous-unwind-tables -fno-unwind-tables -mbranch-protection=pac-ret -Wa,-march=armv8.5-a -DARM64_ASM_ARCH='"armv8.5-a"' -ffixed-x18 -DKASAN_SHADOW_SCALE_SHIFT= -fno-delete-null-pointer-checks -O2 -fno-allow-store-data-races -fstack-protector-strong -fno-omit-frame-pointer -fno-optimize-sibling-calls -ftrivial-auto-var-init=zero -fno-stack-clash-protection -fzero-call-used-regs=used-gpr -fpatchable-function-entry=4,2 -fsanitize=shadow-call-stack -falign-functions=8 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fconserve-stack -fno-builtin-wcslen -fno-builtin-wcslen -Wall -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=1024 -Wno-main -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-dangling-pointer -Wvla -Wno-pointer-sign -Wcast-function-type -Wno-stringop-overflow -Wno-array-bounds -Wno-alloc-size-larger-than -Wimplicit-fallthrough=5 -Werror=date-time -Werror=incompatible-pointer-types -Werror=designated-init -Wenum-conversion -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-restrict -Wno-packed-not-aligned -Wno-format-overflow -Wno-format-truncation -Wno-stringop-truncation -Wno-override-init -Wno-missing-field-initializers -Wno-type-limits -Wno-shift-negative-value -Wno-maybe-uninitialized -Wno-sign-compare -g -gdwarf-5 -mstack-protector-guard=sysreg -mstack-protector-guard-reg=sp_el0 -mstack-protector-guard-offset=1600  -fsanitize=bounds-strict -fsanitize=shift -fsanitize=bool -fsanitize=enum  -DMODULE  -DKBUILD_BASENAME='"hiraid_main"' -DKBUILD_MODNAME='"hiraid"' -D__KBUILD_MODNAME=kmod_hiraid -c -o /usr/src/hiraid-2.1.0.1/hiraid_main.o /usr/src/hiraid-2.1.0.1/hiraid_main.c  
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:659:6: warning: no previous prototype for ‘hiraid_io_recognition_init’ [-Wmissing-prototypes]
+  659 | void hiraid_io_recognition_init(struct hiraid_dev *hdev)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:681:23: warning: no previous prototype for ‘hiraid_io_pick_stream’ [-Wmissing-prototypes]
+  681 | struct hiraid_stream *hiraid_io_pick_stream(struct hiraid_dev *hdev,
+      |                       ^~~~~~~~~~~~~~~~~~~~~
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:4074:6: warning: no previous prototype for ‘scsi_ncq_prio_support’ [-Wmissing-prototypes]
+ 4074 | bool scsi_ncq_prio_support(struct scsi_device *sdev, struct hiraid_dev *hdev)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+/usr/src/hiraid-2.1.0.1/hiraid_main.c: In function ‘hiraid_probe’:
+/usr/src/hiraid-2.1.0.1/hiraid_main.c:4349:27: error: too few arguments to function ‘bsg_setup_queue’
+ 4349 |         hdev->bsg_queue = bsg_setup_queue(&shost->shost_gendev, bsg_name, hiraid_bsg_dispatch,
+      |                           ^~~~~~~~~~~~~~~
+In file included from /usr/src/hiraid-2.1.0.1/hiraid_main.c:26:
+./include/linux/bsg-lib.h:67:23: note: declared here
+   67 | struct request_queue *bsg_setup_queue(struct device *dev, const char *name,
+      |                       ^~~~~~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:243: /usr/src/hiraid-2.1.0.1/hiraid_main.o] Error 1
+make[1]: *** [/usr/src/linux-headers-6.8.0-151-generic/Makefile:1961: /usr/src/hiraid-2.1.0.1] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+make: Leaving directory '/usr/src/linux-headers-6.8.0-151-generic'

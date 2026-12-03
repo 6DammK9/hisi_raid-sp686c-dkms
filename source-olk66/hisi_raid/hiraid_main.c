@@ -7,6 +7,8 @@
 
 #include <linux/sched/signal.h>
 #include <linux/version.h>
+// Now it is ubuntu only
+#include <generated/utsrelease.h>
 #include <linux/pci.h>
 #include <linux/aer.h>
 #include <linux/module.h>
@@ -4346,8 +4348,21 @@ static int hiraid_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	}
 
 	snprintf(bsg_name, sizeof(bsg_name), "hiraid%d", shost->host_no);
-	hdev->bsg_queue = bsg_setup_queue(&shost->shost_gendev, bsg_name, hiraid_bsg_dispatch,
-					  NULL, hiraid_get_max_cmd_size(hdev));
+	//New: 6.8.0-151, CVE-2026-99157, gpt-5.5
+	//No need for 6.8.0-142
+	//Note: LINUX_VERSION_CODE == KERNEL_VERSION(6,8,12) == 395276
+	#if defined(UTS_UBUNTU_RELEASE_ABI) && \
+		LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0) && \
+		UTS_UBUNTU_RELEASE_ABI >= 151
+			hdev->bsg_queue = bsg_setup_queue(&shost->shost_gendev, bsg_name,
+											hiraid_bsg_dispatch, NULL,
+											hiraid_get_max_cmd_size(hdev),
+											SCSI_SENSE_BUFFERSIZE);
+	#else
+			hdev->bsg_queue = bsg_setup_queue(&shost->shost_gendev, bsg_name,
+											hiraid_bsg_dispatch, NULL,
+											hiraid_get_max_cmd_size(hdev));
+	#endif
 	if (IS_ERR(hdev->bsg_queue)) {
 		dev_err(hdev->dev, "err, setup bsg failed\n");
 		hdev->bsg_queue = NULL;

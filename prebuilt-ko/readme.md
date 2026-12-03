@@ -31,3 +31,5 @@ insmod hiraid.ko
 # Magic happens!
 exit
 ```
+
+- If you see `hiraid.ko.zst`, just apply as it is. Modern Linux kernels handle compressed module by default.
